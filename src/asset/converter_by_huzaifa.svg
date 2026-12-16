@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#00d8ff"/><stop offset=".52" stop-color="#713cff"/><stop offset="1" stop-color="#00d9ff"/>
+    </linearGradient>
+    <linearGradient id="cyanPurple" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#75faff"/><stop offset=".42" stop-color="#008cff"/><stop offset=".78" stop-color="#a53cff"/><stop offset="1" stop-color="#f08cff"/>
+    </linearGradient>
+    <linearGradient id="swoosh" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#00cfff"/><stop offset=".55" stop-color="#00aaff"/><stop offset="1" stop-color="#b34cff"/>
+    </linearGradient>
+    <radialGradient id="bg" cx="50%" cy="40%" r="75%">
+      <stop offset="0" stop-color="#071a3d"/><stop offset="1" stop-color="#010611"/>
+    </radialGradient>
+    <filter id="glow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="8" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+  <rect x="42" y="42" width="940" height="940" rx="112" fill="url(#bg)" stroke="url(#edge)" stroke-width="8"/>
+  <g opacity=".96" stroke="#dceaff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- ruler tile -->
+    <g transform="translate(145 165) rotate(-24 115 90)">
+      <rect x="0" y="0" width="210" height="170" rx="34" fill="#102c5a" stroke="#245ca0" opacity=".9"/>
+      <rect x="76" y="24" width="58" height="122" rx="8" transform="rotate(28 105 85)"/>
+      <path d="M91 42l20 12 M81 62l20 12 M71 82l20 12 M61 102l20 12 M51 122l20 12"/>
+    </g>
+    <!-- weight tile -->
+    <g transform="translate(695 160) rotate(10 110 85)">
+      <rect width="210" height="170" rx="34" fill="#102c5a" stroke="#245ca0"/>
+      <circle cx="105" cy="38" r="18"/><path d="M67 66h76l20 83H47z" fill="#eef5ff" stroke="#eef5ff"/>
+      <text x="105" y="125" fill="#07152e" stroke="none" font-family="Arial,sans-serif" font-size="42" font-weight="700" text-anchor="middle">kg</text>
+    </g>
+    <!-- clock tile -->
+    <g transform="translate(125 515) rotate(-18 110 85)">
+      <rect width="210" height="170" rx="34" fill="#102c5a" stroke="#245ca0"/>
+      <circle cx="105" cy="85" r="49"/><path d="M105 51v38l30 0"/>
+    </g>
+    <!-- temperature tile -->
+    <g transform="translate(735 445) rotate(14 100 90)">
+      <rect width="175" height="190" rx="34" fill="#102c5a" stroke="#245ca0"/>
+      <path d="M88 45v84a29 29 0 1 0 28 0V45a14 14 0 0 0-28 0z"/><circle cx="102" cy="154" r="12"/>
+    </g>
+  </g>
+  <!-- central conversion mark -->
+  <g filter="url(#glow)">
+    <path d="M694 316 A210 210 0 1 0 708 622 L636 565 A126 126 0 1 1 632 383Z" fill="url(#cyanPurple)"/>
+    <path d="M641 572l102 39-98 94-3-56a210 210 0 0 1-158 54l-4-84a126 126 0 0 0 158-47z" fill="url(#cyanPurple)" opacity=".98"/>
+    <path d="M180 474 C290 380 430 348 565 362 C700 376 808 335 875 300 C830 380 722 441 590 459 C430 481 295 531 180 474Z" fill="url(#swoosh)"/>
+    <path d="M444 424h105v-34l70 54-70 54v-34H444z" fill="#f7fbff"/>
+    <path d="M580 500H475v-34l-70 54 70 54v-34h105z" fill="#f7fbff"/>
+  </g>
+  <!-- wordmark -->
+  <text x="512" y="795" font-family="Arial, Helvetica, sans-serif" font-size="122" font-weight="700" text-anchor="middle" fill="#f7f9ff" letter-spacing="-5">Converter</text>
+  <text x="405" y="884" font-family="Arial, Helvetica, sans-serif" font-size="64" font-style="italic" text-anchor="middle" fill="#f1f5ff">by</text>
+  <text x="625" y="884" font-family="Arial, Helvetica, sans-serif" font-size="70" font-weight="700" font-style="italic" text-anchor="middle" fill="#00bff5">Huzaifa</text>
+  <path d="M175 860h120 M729 860h120" stroke="#dceaff" stroke-width="5" stroke-linecap="round"/>
+</svg>

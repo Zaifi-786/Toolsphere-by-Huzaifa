@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="771" height="554" viewBox="0 0 771 554">
+  <defs>
+    <linearGradient id="chrome" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fdfefe" stop-opacity=".96"/>
+      <stop offset=".18" stop-color="#aeb4bf" stop-opacity=".82"/>
+      <stop offset=".34" stop-color="#fff" stop-opacity=".98"/>
+      <stop offset=".52" stop-color="#68707d" stop-opacity=".88"/>
+      <stop offset=".7" stop-color="#e9edf2" stop-opacity=".94"/>
+      <stop offset="1" stop-color="#858d9a" stop-opacity=".84"/>
+    </linearGradient>
+    <linearGradient id="edge" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".5" stop-color="#d8dde5" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#7c8491" stop-opacity=".18"/>
+    </linearGradient>
+    <radialGradient id="shine">
+      <stop offset="0" stop-color="#fff" stop-opacity=".95"/>
+      <stop offset=".22" stop-color="#fff" stop-opacity=".55"/>
+      <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="10" height="10" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r="1.15" fill="#b9c0ca" opacity=".72"/>
+    </pattern>
+    <filter id="soft" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="5"/>
+    </filter>
+  </defs>
+  <!-- Upper-left flowing chrome ribbons -->
+  <path d="M-28 108 C65 34 137 87 214 36 C277 -5 314 -31 389 -48 L441 -20 C356 29 317 78 242 110 C151 149 69 115 -28 199Z" fill="url(#chrome)" opacity=".88"/>
+  <path d="M-25 133 C66 61 133 111 217 64 C293 22 340 -17 414 -35" fill="none" stroke="#fff" stroke-width="2.2" opacity=".9"/>
+  <path d="M-24 154 C62 89 139 134 225 89 C307 47 355 8 426 -12" fill="none" stroke="url(#edge)" stroke-width="1.5"/>
+  <path d="M-20 177 C70 117 147 157 233 117 C313 80 361 42 438 16" fill="none" stroke="#f8fafc" stroke-width="1" opacity=".72"/>
+  <path d="M-30 93 C57 26 137 62 211 20 C280 -19 331 -42 380 -50" fill="none" stroke="#dce1e8" stroke-width="1.2" opacity=".7"/>
+  <!-- Bottom-right chrome sweep -->
+  <path d="M195 590 C303 481 402 482 505 459 C616 434 665 350 799 286 L799 386 C688 436 644 512 526 534 C409 556 328 531 245 590Z" fill="url(#chrome)" opacity=".93"/>
+  <path d="M212 572 C320 475 405 492 512 466 C626 438 681 365 795 312" fill="none" stroke="#fff" stroke-width="2.4" opacity=".96"/>
+  <path d="M231 590 C337 500 416 514 520 487 C632 458 693 391 798 341" fill="none" stroke="#89919e" stroke-width="1.4" opacity=".6"/>
+  <path d="M252 601 C355 526 431 536 531 510 C648 480 711 418 800 376" fill="none" stroke="#f9fbfd" stroke-width="1.2" opacity=".85"/>
+  <path d="M285 600 C379 543 456 552 548 529 C664 500 719 453 800 414" fill="none" stroke="#d7dce4" stroke-width="1" opacity=".8"/>
+  <!-- Subtle translucent side accents -->
+  <path d="M-32 485 L75 380 Q84 371 93 381 Q101 390 91 400 L-16 507Z" fill="#c4cad3" opacity=".42"/>
+  <path d="M-25 520 L91 405 Q101 395 110 405 Q118 414 108 424 L-14 544Z" fill="url(#chrome)" opacity=".75"/>
+  <path d="M681 246 L770 155 L790 175 L700 267 Q690 277 681 267 Q672 257 681 246Z" fill="#d9dee6" opacity=".48"/>
+  <!-- Halftone dot accents -->
+  <rect x="0" y="203" width="105" height="160" fill="url(#dots)" opacity=".7"/>
+  <rect x="653" y="0" width="118" height="130" fill="url(#dots)" opacity=".68"/>
+  <rect x="665" y="433" width="106" height="121" fill="url(#dots)" opacity=".7"/>
+  <!-- Metallic highlights -->
+  <ellipse cx="215" cy="69" rx="42" ry="23" fill="url(#shine)" filter="url(#soft)"/>
+  <ellipse cx="593" cy="476" rx="47" ry="25" fill="url(#shine)" filter="url(#soft)"/>
+  <path d="M180 83 L231 51" stroke="#fff" stroke-width="2" opacity=".9"/>
+  <path d="M564 489 L625 454" stroke="#fff" stroke-width="2" opacity=".9"/>
+</svg>

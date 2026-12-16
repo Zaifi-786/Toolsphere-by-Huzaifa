@@ -1,0 +1,22 @@
+{
+  "name": "toolsphere",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --config vite.config.jsx",
+    "build": "vite build --config vite.config.jsx",
+    "preview": "vite preview --config vite.config.jsx"
+  },
+  "dependencies": {
+    "qrcode": "^1.5.4",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.3.0",
+    "@vitejs/plugin-react": "^5.0.0",
+    "tailwindcss": "^4.3.0",
+    "vite": "^7.0.0"
+  }
+}
