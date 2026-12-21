@@ -42,7 +42,7 @@ Tool pages are loaded on demand. Text, calculations, image processing, generator
 
 ## Deploy
 
-Run `npm run build` and deploy the contents of `dist/` to a static host. Routing uses hash URLs (for example `/#/tools/word-counter`), so no server rewrite rules are required. Set `VITE_FRANKFURTER_URL` in the build environment if you use a compatible Frankfurter API endpoint. Before deploying, update `SITE.contactEmail` in `src/config.jsx`.
+The GitHub Actions workflow deploys `main` to GitHub Pages. After the first successful deployment, the site is available at `https://zaifi-786.github.io/Toolsphere-by-Huzaifa/`. Routing uses hash URLs (for example `/#/tools/word-counter`), so no server rewrite rules are required. Set `VITE_FRANKFURTER_URL` in the build environment if you use a compatible Frankfurter API endpoint. Before deploying, update `SITE.contactEmail` in `src/config.jsx`.
 
 ## Ads
 
