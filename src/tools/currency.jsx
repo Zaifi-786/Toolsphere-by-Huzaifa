@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
+import { getCountryDataList } from 'countries-list';
 import { Alert, Button, Field, Input, Panel, Select, Stat, Stats } from '../ui.jsx';
 import { getCurrencies, getRate, getRates } from '../lib/frankfurter.js';
 import { DownloadButton, toCsv } from './common.jsx';
@@ -6,6 +7,59 @@ import { DownloadButton, toCsv } from './common.jsx';
 const currencyLabel = currency => `${currency.iso_code} — ${currency.name}`;
 const formatNumber = value => value.toLocaleString(undefined, { maximumFractionDigits: 6 });
 const getErrorMessage = error => error instanceof Error ? error.message : 'The currency service returned an unexpected response.';
+const countryCurrencies = getCountryDataList().reduce((aliases, country) => {
+  for (const code of country.currency || []) {
+    if (!aliases[code]) aliases[code] = [];
+    aliases[code].push(country.name);
+  }
+  return aliases;
+}, {});
+
+const currencyMatches = (currency, query) =>
+  (countryCurrencies[currency.iso_code] || []).some(country => country.toLocaleLowerCase().includes(query));
+
+function CurrencyPicker({ id, 'aria-describedby': describedBy, currencies, value, onSelect, disabled, label }) {
+  const [query, setQuery] = useState('');
+  const matchingCurrencies = useMemo(() => {
+    const normalizedQuery = query.trim().toLocaleLowerCase();
+    return currencies.filter(currency => !normalizedQuery || currencyMatches(currency, normalizedQuery));
+  }, [currencies, query]);
+  const options = matchingCurrencies.some(currency => currency.iso_code === value)
+    ? matchingCurrencies
+    : [...currencies.filter(currency => currency.iso_code === value), ...matchingCurrencies];
+
+  const search = event => {
+    const nextQuery = event.target.value;
+    const normalizedQuery = nextQuery.trim().toLocaleLowerCase();
+    setQuery(nextQuery);
+    if (!normalizedQuery) return;
+    const exactMatches = currencies.filter(currency =>
+      (countryCurrencies[currency.iso_code] || []).some(country => country.toLocaleLowerCase() === normalizedQuery)
+    );
+    if (exactMatches.length === 1) onSelect(exactMatches[0].iso_code);
+  };
+
+  return (
+    <div className="space-y-2">
+      <Input
+        id={id}
+        aria-describedby={describedBy}
+        type="search"
+        value={query}
+        onChange={search}
+        placeholder="Search by country name"
+        autoComplete="off"
+        disabled={disabled}
+      />
+      <Select aria-label={`${label} currency`} value={value} onChange={event => onSelect(event.target.value)} disabled={disabled}>
+        {options.map(currency => <option key={currency.iso_code} value={currency.iso_code}>{currencyLabel(currency)}</option>)}
+      </Select>
+      {query && matchingCurrencies.length === 0 && (
+        <p className="text-xs text-ink3" role="status">No matching currencies.</p>
+      )}
+    </div>
+  );
+}
 
 export function CurrencyConverter() {
   const [currencies, setCurrencies] = useState([]);
@@ -77,14 +131,8 @@ export function CurrencyConverter() {
       <div className="grid gap-4 sm:grid-cols-2">
         <Field label="Amount">{p => <Input {...p} type="number" min="0" step="any" value={amount} onChange={e => setAmount(e.target.value)} />}</Field>
         <Field label="Rate date" hint="Leave blank for the latest available rate.">{p => <Input {...p} type="date" value={date} onChange={e => setDate(e.target.value)} />}</Field>
-        <Field label="From">{p => <Select {...p} value={base} onChange={e => setBase(e.target.value)} disabled={loadingCurrencies || currencies.length === 0}>
-          {currencies.map(currency => <option key={currency.iso_code} value={currency.iso_code}>{currencyLabel(currency)}</option>)}
-          {!currencies.length && <option value="USD">USD</option>}
-        </Select>}</Field>
-        <Field label="To">{p => <Select {...p} value={quote} onChange={e => setQuote(e.target.value)} disabled={loadingCurrencies || currencies.length === 0}>
-          {currencies.map(currency => <option key={currency.iso_code} value={currency.iso_code}>{currencyLabel(currency)}</option>)}
-          {!currencies.length && <option value="EUR">EUR</option>}
-        </Select>}</Field>
+        <Field label="From">{p => <CurrencyPicker {...p} currencies={currencies} value={base} onSelect={setBase} disabled={loadingCurrencies || currencies.length === 0} label="From" />}</Field>
+        <Field label="To">{p => <CurrencyPicker {...p} currencies={currencies} value={quote} onSelect={setQuote} disabled={loadingCurrencies || currencies.length === 0} label="To" />}</Field>
       </div>
       {loadingCurrencies && <p className="mt-4 text-sm text-ink3">Loading supported currencies…</p>}
       {currencyError && <div className="mt-4"><Alert tone="warn">Could not load currencies: {currencyError}</Alert></div>}
@@ -158,12 +206,9 @@ export function ExchangeRates() {
   return (
     <Panel>
       <div className="grid gap-4 sm:grid-cols-3">
-        <Field label="Base currency">{p => <Select {...p} value={base} onChange={e => setBase(e.target.value)} disabled={!currencies.length}>
-          {currencies.map(currency => <option key={currency.iso_code} value={currency.iso_code}>{currencyLabel(currency)}</option>)}
-          {!currencies.length && <option value="USD">USD</option>}
-        </Select>}</Field>
+        <Field label="Base currency">{p => <CurrencyPicker {...p} currencies={currencies} value={base} onSelect={setBase} disabled={!currencies.length} label="Base" />}</Field>
         <Field label="Rate date" hint="Leave blank for the latest available rates.">{p => <Input {...p} type="date" value={date} onChange={e => setDate(e.target.value)} />}</Field>
-        <Field label="Search currencies">{p => <Input {...p} type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Code or name" />}</Field>
+        <Field label="Search currencies">{p => <Input {...p} type="search" value={search} onChange={e => setSearch(e.target.value)} placeholder="Search by currency name or code" />}</Field>
       </div>
       {loading && <p className="mt-4 text-sm text-ink3" role="status">Loading exchange rates…</p>}
       {error && <div className="mt-4"><Alert tone="warn">{error}</Alert></div>}

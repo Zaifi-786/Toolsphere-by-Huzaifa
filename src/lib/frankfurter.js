@@ -16,8 +16,13 @@ async function get(path) {
   }
 }
 
-export const getRate = (base, quote, date) =>
-  get(`/rate/${base}/${quote}` + (date ? `?date=${date}` : ''));
+export const getRate = async (base, quote, date) => {
+  const invertRate = quote === 'EUR' && base !== 'EUR';
+  const lookupBase = invertRate ? quote : base;
+  const lookupQuote = invertRate ? base : quote;
+  const result = await get(`/rate/${lookupBase}/${lookupQuote}` + (date ? `?date=${date}` : ''));
+  return invertRate ? { ...result, base, quote, rate: 1 / result.rate } : result;
+};
 
 export const getCurrencies = async () =>
   (await get('/currencies')).filter(c => c.type === 'currency');

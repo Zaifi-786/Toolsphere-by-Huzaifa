@@ -61,7 +61,7 @@
   --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", Menlo, Consolas, monospace;
 }
 
-html { color-scheme: light; scroll-padding-top: 5rem; }
+html { color-scheme: light; scroll-padding-top: 5rem; scroll-behavior: smooth; }
 html[data-theme="dark"] { color-scheme: dark; }
 .home-hero {
   background-image:
@@ -185,6 +185,9 @@ html[data-theme="dark"] .hero-heading-accent {
   box-shadow: 0 12px 32px rgba(17, 26, 54, .14);
   -webkit-backdrop-filter: blur(16px);
   backdrop-filter: blur(16px);
+}
+@media (max-width: 639px) {
+  .hero-art-caption { right: .5rem; left: .5rem; bottom: -.75rem; }
 }
 .hero-art-caption-icon {
   display: grid;

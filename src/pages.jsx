@@ -83,7 +83,7 @@ export function Home() {
         <div className={cx(wrap, 'grid items-center gap-10 py-12 sm:py-16 lg:grid-cols-[1.1fr_.9fr] lg:gap-12 lg:py-20')}>
           <div>
             <p className="rise hero-eyebrow"><span className="hero-eyebrow-dot" aria-hidden="true" />30 useful tools, all in one place</p>
-            <h1 className="rise rise-2 mt-5 max-w-2xl text-[2.65rem] font-bold leading-[1.04] tracking-[-0.045em] sm:text-6xl">
+            <h1 className="rise rise-2 mt-5 max-w-2xl text-[clamp(2rem,9vw,2.65rem)] font-bold leading-[1.04] tracking-[-0.045em] sm:text-6xl">
               Everyday tasks,<br /><span className="hero-heading-accent">made simpler.</span>
             </h1>
             <p className="rise rise-2 mt-5 max-w-xl text-lg leading-relaxed text-ink2">
@@ -277,7 +277,7 @@ export function ToolPage({ tool }) {
           <Breadcrumbs items={[['/', 'Home'], ['/tools', 'Tools'], [`/tools/${cat.slug}`, cat.name], [null, tool.name]]} />
           <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
             <div className="max-w-2xl">
-              <h1 className="text-3xl font-semibold tracking-[-0.025em] sm:text-4xl">{tool.name}</h1>
+              <h1 className="text-[clamp(1.75rem,7vw,2.25rem)] font-semibold tracking-[-0.025em] sm:text-4xl">{tool.name}</h1>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               <Link to="/tools" className="inline-flex min-h-11 items-center gap-2 rounded-xl border border-line bg-surface px-3.5 text-sm font-medium text-ink2 shadow-sm transition-colors hover:border-accent/40 hover:bg-sunken hover:text-ink">
